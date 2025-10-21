@@ -46,6 +46,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               SizedBox(height: 36.h),
               BlocConsumer<LoginCubit, LoginStates>(
+                buildWhen: (context, state)=>state is Toggle,
                 builder: (context, state) {
                   final cubit = context.watch<LoginCubit>();
                   return EmailAndPassword(

@@ -48,6 +48,7 @@ class _RegisterState extends State<Register> {
               ),
               SizedBox(height: 36.h),
               BlocConsumer<RegisterCubit, RegisterStates>(
+                buildWhen: (context, state)=>state is ChangeSecure,
                 builder: (context, state) {
                   final cubit = context.watch<RegisterCubit>();
                   return EmailAndPassword1(
